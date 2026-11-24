@@ -1,0 +1,55 @@
+services:
+  ros2:
+    build:
+      context: .
+      args:
+        USERNAME: ${USERNAME:-ros2user}
+        USER_UID: ${UID:-1000}
+        USER_GID: ${GID:-1000}
+      dockerfile: docker/Dockerfile
+    container_name: ros2-ws
+
+    # Set up networking & IPC for ROS2:
+    network_mode: host # Gives the container raw access to the host's network interface.
+    ipc: host # configures the IPC isolation mode set by the service container.
+    # pid: host # sets the PID mode for container created by Compose. Supported values are platform specific
+    
+    # Set up interactive shell 
+    stdin_open: true # lets you send input to the container through standard input
+    tty: true #connects your terminal to the I/O streams of the container
+    working_dir: /home/${NAME}
+    # user: ${USER:-ros2user} # overrides the user used to run the container process. default set by img, or root
+
+    privileged: true # to display graphical applications
+    env_file: .env
+
+    volumes:
+      # Bind mount deepracer packages so you can modify them and rebuild as needed
+      # Workspace with persistent build cache
+      - ./deepracer_pkgs:${UNDERLAY_WS}/src
+      # Mount colcon build artifacts for faster rebuilds
+      - ./.colcon_deepracer/build/:${UNDERLAY_WS}/build/:rw
+      - ./.colcon_deepracer/install/:${UNDERLAY_WS}/install/:rw
+      - ./.colcon_deepracer/log/:${UNDERLAY_WS}/log/:rw
+
+      # X11 for GUI applications
+      - /tmp/.X11-unix:/tmp/.X11-unix
+
+      # Source code overlays on top
+      - ./src:${OVERLAY_WS}/src
+
+      # Mount colcon build artifacts for faster rebuilds
+      - ./.colcon/build/:${OVERLAY_WS}/build/:rw
+      - ./.colcon/install/:${OVERLAY_WS}/install/:rw
+      - ./.colcon/log/:${OVERLAY_WS}/log/:rw
+
+      # Bind mount for Gurobi license 
+      # - /home/${USERNAME}/gurobi.lic:/home/${NAME}/gurobi.lic:ro
+
+    extra_hosts: # adds hostname mappings to the container network interface configuration
+      - "host.docker.internal:host-gateway"
+
+    # command: /bin/bash #overrides the default command declared by the container image
+
+volumes:
+  dev_ws:

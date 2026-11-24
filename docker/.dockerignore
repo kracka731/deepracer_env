@@ -1,0 +1,8 @@
+# .dockerignore
+**/.env
+**/__pycache__/
+**/aws-deepracer/
+**/aws-deepracer-interfaces-pkg/
+**/.colcon
+**/.colcon_deepracer
+../src
