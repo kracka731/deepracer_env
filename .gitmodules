@@ -1,6 +1,6 @@
 [submodule "deepracer_pkgs/aws-deepracer-camera-pkg"]
 	path = deepracer_pkgs/aws-deepracer-camera-pkg
-	url = git@github.com:aws-deepracer/aws-deepracer-camera-pkg.git
+	url = https://github.com/aws-deepracer/aws-deepracer-camera-pkg.git
 	branch = main
 [submodule "deepracer_pkgs/aws-deepracer-servo-pkg"]
 	path = deepracer_pkgs/aws-deepracer-servo-pkg
@@ -8,9 +8,9 @@
 	branch = main
 [submodule "deepracer_pkgs/aws-robomaker-bookstore-world"]
 	path = deepracer_pkgs/aws-robomaker-bookstore-world
-	url = git@github.com:aws-robotics/aws-robomaker-bookstore-world.git
+	url = https://github.com/aws-robotics/aws-robomaker-bookstore-world.git
 	branch = ros2
 [submodule "deepracer_pkgs/base"]
 	path = deepracer_pkgs/base
-	url = git@github.com:aws-deepracer/aws-deepracer.git
+	url = https://github.com/aws-deepracer/aws-deepracer.git
 	branch = main

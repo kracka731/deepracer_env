@@ -4,20 +4,20 @@
 This project uses Amazon's DeepRacer robots. As such, it uses Ubuntu 20.04 with ROS2 Foxy and Python3.8. If this is not your operating system, use Docker. 
 
 Using Docker: 
-- install Docker 
-- navigate to the ws directory 
+- Install Docker 
+- Navigate to the directory of this project
+- Execute the following commands. The first time you build, it may take several minutes. 
 - ```$ docker compose up -d``` 
 - ```$ docker compose exec ros2 /bin/bash``` 
-- use ROS2 within terminals as desired
+- Use ROS2 within terminals as desired
 
 ## Launching the project
-w/in docker container: 
-- ```$ sudo apt-get install ros-foxy-tf-transformations -y```
+Within the Docker container: 
 - ```$ . build_deepracer.sh```
 - ```$ . build_dev.sh```
 - ```$ cd dev_ws/```
 - ```$ source install/setup.bash```
-- ```$ ros2 launch deepracer_bringup nav_amcl_demo_sim.launch.py ```
+- ```$ ros2 launch bcbf nav_sim_demo.launch.py ```
 
 Open a new terminal. Access Docker container via: 
 ```$ docker compose exec ros2 /bin/bash``` 

@@ -49,9 +49,11 @@ RUN apt-get install -y \
     ros-${ROS_DISTRO}-nav2-bringup \
     ros-${ROS_DISTRO}-robot-state-publisher \
     ros-${ROS_DISTRO}-joint-state-publisher \
+    ros-${ROS_DISTRO}-joint-state-publisher-gui \
     ros-${ROS_DISTRO}-xacro \
     ros-${ROS_DISTRO}-teleop-twist-keyboard \
-    ros-${ROS_DISTRO}-rviz2
+    ros-${ROS_DISTRO}-rviz2 \
+    ros-${ROS_DISTRO}-tf-transformations
 
 RUN apt-get install -y \
     joint-state-publisher \
