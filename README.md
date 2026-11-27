@@ -15,17 +15,13 @@ Using Docker:
 Within the Docker container: 
 - ```$ . build_deepracer.sh```
 - ```$ . build_dev.sh```
-- ```$ cd dev_ws/```
-- ```$ source install/setup.bash```
 - ```$ ros2 launch bcbf nav_sim_demo.launch.py ```
 
-Open a new terminal. Access Docker container via: 
+Within Rviz, set a 2D Pose Estimate at the current location of the robot. After that has processed, set a 2D Nav Goal in the free space. 
+<!-- Open a new terminal. Access Docker container via: 
 ```$ docker compose exec ros2 /bin/bash``` 
 ```$ cd dev_ws/```
 ```$ source install/setup.bash```
 ```$ rviz2 --ros-args -p use_sim_time:=true```
-Within rviz, open the nav2_default_view.rviz file
+Within rviz, open the nav2_default_view.rviz file -->
 
-cd deepracer_ws/
-.  /usr/share/gazebo-11/setup.sh 
-ros2 launch deepracer_bringup nav_amcl_demo_sim.launch.py 

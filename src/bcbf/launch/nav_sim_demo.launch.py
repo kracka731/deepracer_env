@@ -18,6 +18,7 @@ import os
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, GroupAction
 from launch.actions import IncludeLaunchDescription
+from launch_ros.actions import Node
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from ament_index_python.packages import get_package_share_directory
@@ -40,6 +41,12 @@ def generate_launch_description():
     declare_map_arg = DeclareLaunchArgument('map', default_value=bookstore_map, description='map file')
     declare_params_arg = DeclareLaunchArgument('params', default_value=nav_params, description='params file')
 
+    rviz_config = os.path.join(
+        get_package_share_directory('deepracer_description'),
+        'rviz',
+        'nav2_default_view.rviz'
+    )
+
     include_files = GroupAction([
         # start deepracer simulation
         IncludeLaunchDescription(
@@ -56,6 +63,14 @@ def generate_launch_description():
             PythonLaunchDescriptionSource([nav2_bringup_dir, '/launch/localization_launch.py']),
             launch_arguments={'map': map_cfg,
                               'params_file': params_cfg}.items()),
+        # start rviz
+        Node(
+            package='rviz2',
+            executable='rviz2',
+            name='rviz2',
+            parameters=[{'use_sim_time': True}],
+            arguments=['-d', rviz_config]
+        ),
     ])
 
     ld = LaunchDescription()
