@@ -10,7 +10,3 @@
 	path = deepracer_pkgs/aws-robomaker-bookstore-world
 	url = https://github.com/aws-robotics/aws-robomaker-bookstore-world.git
 	branch = ros2
-[submodule "deepracer_pkgs/base"]
-	path = deepracer_pkgs/base
-	url = https://github.com/aws-deepracer/aws-deepracer.git
-	branch = main
