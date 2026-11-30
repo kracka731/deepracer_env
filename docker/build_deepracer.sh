@@ -23,11 +23,7 @@ if [ -e ${UNDERLAY_WS} ]; then
         echo "source ${UNDERLAY_WS}/install/setup.bash" >> /home/$USERNAME/.bashrc
         source ${UNDERLAY_WS}/install/setup.bash
         
-        # sudo apt update -qq >/dev/null 2>&1 || true
-        # rosdep install --from-paths src --ignore-src -r -y >/dev/null 2>&1 || true
-        # colcon build --symlink-install  >/dev/null 2>&1  || true
     popd || exit
-    # source ${OVERLAY_WS}/install/setup.bash
 else
     echo "Error: ROS 2 workspace not found at ${UNDERLAY_WS}."
 fi
