@@ -44,6 +44,11 @@ def generate_launch_description():
         'rviz',
         'nav2_default_view.rviz'
     )
+    behavior_tree_xml = os.path.join(
+        bcbf_dir,
+        'config',
+        'nav_behavior_tree.xml'
+    )
 
     include_files = GroupAction([
         # start deepracer simulation
@@ -54,7 +59,7 @@ def generate_launch_description():
         # start navigation planner and controller
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource([bcbf_dir, '/launch/navigation_sim.launch.py']),
-            launch_arguments = {'params': params_cfg}.items()
+            launch_arguments = {'default_bt_xml_filename': behavior_tree_xml,'params': params_cfg}.items()
         ),
         # start SLAM in online asynchronous mode
         IncludeLaunchDescription(
