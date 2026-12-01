@@ -37,6 +37,8 @@ services:
 
       # Source code overlays on top
       - ./src:${OVERLAY_WS}/src
+      - ./docker/build_deepracer.sh:/home/${NAME}/build_deepracer.sh
+      - ./docker/build_dev.sh:/home/${NAME}/build_dev.sh
 
       # Mount colcon build artifacts for faster rebuilds
       - ./.colcon/build/:${OVERLAY_WS}/build/:rw

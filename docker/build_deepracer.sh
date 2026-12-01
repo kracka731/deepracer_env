@@ -14,7 +14,7 @@ fi
 if [ -e ${UNDERLAY_WS} ]; then
     pushd ${UNDERLAY_WS} || exit
         echo "Building ROS 2 workspace..."
-        rosdep update 
+        rosdep update --rosdistro=${ROS_DISTRO}
         source /opt/ros/${ROS_DISTRO}/setup.bash && \
             rosdep install --rosdistro=${ROS_DISTRO} -i -r -y --from-paths . 
         source /opt/ros/${ROS_DISTRO}/setup.bash && \
