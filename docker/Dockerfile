@@ -53,7 +53,8 @@ RUN apt-get install -y \
     ros-${ROS_DISTRO}-xacro \
     ros-${ROS_DISTRO}-teleop-twist-keyboard \
     ros-${ROS_DISTRO}-rviz2 \
-    ros-${ROS_DISTRO}-tf-transformations
+    ros-${ROS_DISTRO}-tf-transformations \
+    ros-${ROS_DISTRO}-ompl
 
 RUN apt-get install -y \
     joint-state-publisher \
@@ -67,42 +68,6 @@ RUN rosdep update
 RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> /home/$USERNAME/.bashrc
 ENV SHELL /bin/bash
 
-
-######################################################################################
-
-COPY docker/build_deepracer.sh /home/$USERNAME/
-RUN sudo chmod +x /home/$USERNAME/build_deepracer.sh
-
-COPY docker/build_dev.sh /home/$USERNAME/
-RUN sudo chmod +x /home/$USERNAME/build_dev.sh
-
-## Create Underlay (DeepRacer packages)
-# FROM base as underlay
-# copy ROS2 DeepRacer packages into the container 
-# WORKDIR ${UNDERLAY_WS}/src
-# COPY deepracer_pkgs/ /home/$USERNAME/deepracer_ws/src/
-
-# build colcon workspace
-# WORKDIR /home/$USERNAME/deepracer_ws/
-# RUN rosdep update
-# # Follow setup instructions from aws-deepracer/aws-deepracer github: 
-# RUN source /opt/ros/${ROS_DISTRO}/setup.bash && \
-#     rosdep install -i -r -y --from-paths . 
-# RUN source /opt/ros/${ROS_DISTRO}/setup.bash && \
-#     colcon build --symlink-install
-# # Source DeepRacer Overlay
-# RUN export GAZEBO_RESOURCE_PATH=/usr/share/gazebo-11:{$GAZEBO_RESOURCE_PATH}
-# # RUN . /usr/share/gazebo-11/setup.sh
-# RUN echo "source /home/$USERNAME/deepracer_ws/install/setup.bash" >> /home/$USERNAME/.bashrc
-
 # Set the default user
 USER $USERNAME 
-
-# Set up entrypoint 
-# WORKDIR /home/$USERNAME/dev_ws/
-# COPY docker/ros_entrypoint.sh /ros_entrypoint.sh
-# RUN sudo chmod +x /ros_entrypoint.sh
-# SHELL ["/bin/bash", "-c"]
-
-# ENTRYPOINT [ "/ros_entrypoint.sh" ]
 CMD ["/bin/bash"]
