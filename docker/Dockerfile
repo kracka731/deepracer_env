@@ -45,7 +45,7 @@ RUN apt-get install -y \
     ros-${ROS_DISTRO}-ros2-control \
     ros-${ROS_DISTRO}-ros2-controllers \
     ros-${ROS_DISTRO}-robot-localization \
-    ros-${ROS_DISTRO}-navigation2 \
+    # ros-${ROS_DISTRO}-navigation2 \ # Instead use submodule for custom modifications
     ros-${ROS_DISTRO}-nav2-bringup \
     ros-${ROS_DISTRO}-robot-state-publisher \
     ros-${ROS_DISTRO}-joint-state-publisher \
@@ -53,56 +53,16 @@ RUN apt-get install -y \
     ros-${ROS_DISTRO}-xacro \
     ros-${ROS_DISTRO}-teleop-twist-keyboard \
     ros-${ROS_DISTRO}-rviz2 \
-    ros-${ROS_DISTRO}-tf-transformations
-
-RUN apt-get install -y \
-    joint-state-publisher \
-    joint-state-publisher-gui
+    ros-${ROS_DISTRO}-tf-transformations 
 
 # Install DeepRacer dependencies
 RUN apt-get -y update
 RUN apt install -y python3-rosinstall python3-rosdep
-RUN rosdep update
+RUN rosdep update --rosdistro=${ROS_DISTRO}
 
 RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> /home/$USERNAME/.bashrc
 ENV SHELL /bin/bash
 
-
-######################################################################################
-
-COPY docker/build_deepracer.sh /home/$USERNAME/
-RUN sudo chmod +x /home/$USERNAME/build_deepracer.sh
-
-COPY docker/build_dev.sh /home/$USERNAME/
-RUN sudo chmod +x /home/$USERNAME/build_dev.sh
-
-## Create Underlay (DeepRacer packages)
-# FROM base as underlay
-# copy ROS2 DeepRacer packages into the container 
-# WORKDIR ${UNDERLAY_WS}/src
-# COPY deepracer_pkgs/ /home/$USERNAME/deepracer_ws/src/
-
-# build colcon workspace
-# WORKDIR /home/$USERNAME/deepracer_ws/
-# RUN rosdep update
-# # Follow setup instructions from aws-deepracer/aws-deepracer github: 
-# RUN source /opt/ros/${ROS_DISTRO}/setup.bash && \
-#     rosdep install -i -r -y --from-paths . 
-# RUN source /opt/ros/${ROS_DISTRO}/setup.bash && \
-#     colcon build --symlink-install
-# # Source DeepRacer Overlay
-# RUN export GAZEBO_RESOURCE_PATH=/usr/share/gazebo-11:{$GAZEBO_RESOURCE_PATH}
-# # RUN . /usr/share/gazebo-11/setup.sh
-# RUN echo "source /home/$USERNAME/deepracer_ws/install/setup.bash" >> /home/$USERNAME/.bashrc
-
 # Set the default user
 USER $USERNAME 
-
-# Set up entrypoint 
-# WORKDIR /home/$USERNAME/dev_ws/
-# COPY docker/ros_entrypoint.sh /ros_entrypoint.sh
-# RUN sudo chmod +x /ros_entrypoint.sh
-# SHELL ["/bin/bash", "-c"]
-
-# ENTRYPOINT [ "/ros_entrypoint.sh" ]
 CMD ["/bin/bash"]

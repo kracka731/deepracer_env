@@ -15,8 +15,9 @@ if [ -e ${OVERLAY_WS} ]; then
     pushd ${OVERLAY_WS} || exit
         echo "Building ROS 2 workspace..."
         sudo apt update -qq >/dev/null 2>&1 || true
-        rosdep install --from-paths src --ignore-src -r -y >/dev/null 2>&1 || true
-        colcon build --symlink-install  >/dev/null 2>&1  || true
+        rosdep update --rosdistro=${ROS_DISTRO}
+        rosdep install --from-paths src --ignore-src -r -y #>/dev/null 2>&1 || true
+        colcon build --symlink-install  #>/dev/null 2>&1  || true
         export GAZEBO_RESOURCE_PATH=/usr/share/gazebo-11:{$GAZEBO_RESOURCE_PATH}
     popd || exit
     source ${OVERLAY_WS}/install/setup.bash
