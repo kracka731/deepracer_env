@@ -45,7 +45,7 @@ RUN apt-get install -y \
     ros-${ROS_DISTRO}-ros2-control \
     ros-${ROS_DISTRO}-ros2-controllers \
     ros-${ROS_DISTRO}-robot-localization \
-    ros-${ROS_DISTRO}-navigation2 \
+    # ros-${ROS_DISTRO}-navigation2 \ # Instead use submodule for custom modifications
     ros-${ROS_DISTRO}-nav2-bringup \
     ros-${ROS_DISTRO}-robot-state-publisher \
     ros-${ROS_DISTRO}-joint-state-publisher \
@@ -53,17 +53,12 @@ RUN apt-get install -y \
     ros-${ROS_DISTRO}-xacro \
     ros-${ROS_DISTRO}-teleop-twist-keyboard \
     ros-${ROS_DISTRO}-rviz2 \
-    ros-${ROS_DISTRO}-tf-transformations \
-    ros-${ROS_DISTRO}-ompl
-
-RUN apt-get install -y \
-    joint-state-publisher \
-    joint-state-publisher-gui
+    ros-${ROS_DISTRO}-tf-transformations 
 
 # Install DeepRacer dependencies
 RUN apt-get -y update
 RUN apt install -y python3-rosinstall python3-rosdep
-RUN rosdep update
+RUN rosdep update --rosdistro=${ROS_DISTRO}
 
 RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> /home/$USERNAME/.bashrc
 ENV SHELL /bin/bash

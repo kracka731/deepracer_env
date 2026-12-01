@@ -14,3 +14,7 @@
 	path = deepracer_pkgs/aws-deepracer-base
 	url = https://github.com/kracka731/aws-deepracer-base.git
 	branch = main
+[submodule "deepracer_pkgs/navigation2"]
+	path = deepracer_pkgs/navigation2
+	url = https://github.com/kracka731/navigation2.git
+	branch = foxy-devel
