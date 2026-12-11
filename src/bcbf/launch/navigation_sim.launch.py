@@ -32,6 +32,7 @@ def generate_launch_description():
     params_file = launch.substitutions.LaunchConfiguration('params')
     default_bt_xml_filename = launch.substitutions.LaunchConfiguration(
         'default_bt_xml_filename')
+    cmd_vel_remap_topic = launch.substitutions.LaunchConfiguration('cmd_vel_remap_topic') # [('cmd_vel', 'cmd_vel_opt')]
 
     remappings = []
 
@@ -78,12 +79,18 @@ def generate_launch_description():
                 'behavior_trees', 'navigate_w_replanning_and_recovery.xml'),
             description='Full path to the behavior tree xml file to use'),
 
+        DeclareLaunchArgument(
+            'cmd_vel_remap_topic',
+            default_value='/cmd_vel',
+            description='Optionally remap /cmd_vel to another topic so that bcbf node can modify it before republishing'
+        ),
+
         launch_ros.actions.Node(
             package='nav2_controller',
             executable='controller_server',
             output='screen',
             parameters=[configured_params],
-            remappings=remappings),
+            remappings=[('/cmd_vel', cmd_vel_remap_topic)]),
 
         launch_ros.actions.Node(
             package='nav2_planner',

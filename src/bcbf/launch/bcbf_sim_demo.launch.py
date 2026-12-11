@@ -59,7 +59,9 @@ def generate_launch_description():
         # start navigation planner and controller
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource([bcbf_dir, '/launch/navigation_sim.launch.py']),
-            launch_arguments = {'default_bt_xml_filename': behavior_tree_xml,'params': params_cfg}.items()
+            launch_arguments = {'default_bt_xml_filename': behavior_tree_xml,
+                                'cmd_vel_remap_topic': '/cmd_vel_opt',
+                                'params': params_cfg}.items()
         ),
         # start SLAM in online asynchronous mode
         IncludeLaunchDescription(
@@ -73,6 +75,12 @@ def generate_launch_description():
             name='rviz2',
             parameters=[{'use_sim_time': True}],
             arguments=['-d', rviz_config]
+        ),
+        # Start BCBF 
+        Node(
+            package='bcbf',
+            executable='bcbf_node',
+            name='bcbf',
         ),
     ])
 

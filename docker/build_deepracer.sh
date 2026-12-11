@@ -7,7 +7,7 @@ source /opt/ros/${ROS_DISTRO}/setup.bash
 # Source workspace (deepracer) if built
 if [ -f ${UNDERLAY_WS}/install/setup.bash ]
 then 
-    export GAZEBO_RESOURCE_PATH=/usr/share/gazebo-11:{$GAZEBO_RESOURCE_PATH}
+    export GAZEBO_RESOURCE_PATH=/usr/share/gazebo-11:${GAZEBO_RESOURCE_PATH}
     source ${UNDERLAY_WS}/install/setup.bash
 fi
 
@@ -19,7 +19,7 @@ if [ -e ${UNDERLAY_WS} ]; then
             rosdep install --rosdistro=${ROS_DISTRO} -i -r -y --from-paths . 
         source /opt/ros/${ROS_DISTRO}/setup.bash && \
             colcon build --symlink-install
-        export GAZEBO_RESOURCE_PATH=/usr/share/gazebo-11:{$GAZEBO_RESOURCE_PATH}
+        export GAZEBO_RESOURCE_PATH=/usr/share/gazebo-11:${GAZEBO_RESOURCE_PATH}
         echo "source ${UNDERLAY_WS}/install/setup.bash" >> /home/$USERNAME/.bashrc
         source ${UNDERLAY_WS}/install/setup.bash
         
