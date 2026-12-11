@@ -5,11 +5,11 @@ from std_msgs.msg import String
 from geometry_msgs.msg import Twist, Vector3
 
 
-class BCBFCalculator(Node):
+class SampleNode(Node):
 
     def __init__(self):
-        super().__init__('bcbf_node')
-        self.get_logger().info('BCBF NODE INITIALIZING')
+        super().__init__('sample_node')
+        self.get_logger().info('SAMPLE NODE INITIALIZING')
         self.subscription = self.create_subscription(
             Twist,
             '/cmd_vel_opt',
@@ -31,11 +31,10 @@ class BCBFCalculator(Node):
         u_opt_msg = Twist()
         u_opt_msg.linear, u_opt_msg.angular = u_nom_msg.linear, ang
         self.publisher_.publish(u_opt_msg)
-        self.get_logger().info(f' We are sooo Publishing: {u_opt_msg}')
+        self.get_logger().info(f'Sample node publishing: {u_opt_msg}')
 
     def listener_callback(self, u_nom_msg: Twist):
-        self.get_logger().info(f'I heard: {u_nom_msg}')
-        # here begin bcbf eval process
+        self.get_logger().info(f'Sample node heard: {u_nom_msg}')
         # then republish 
         self.publish_u_opt(u_nom_msg)
 
@@ -43,14 +42,14 @@ class BCBFCalculator(Node):
 def main(args=None):
     rclpy.init(args=args)
 
-    bcbf_node_obj = BCBFCalculator()
+    node_obj = SampleNode()
 
-    rclpy.spin(bcbf_node_obj)
+    rclpy.spin(node_obj)
 
     # Destroy the node explicitly
     # (optional - otherwise it will be done automatically
     # when the garbage collector destroys the node object)
-    bcbf_node_obj.destroy_node()
+    node_obj.destroy_node()
     rclpy.shutdown()
 
 
