@@ -1,7 +1,5 @@
 # syntax=docker/dockerfile:1
 ARG ROS_DISTRO=foxy
-ARG UNDERLAY_WS=/home/deepracer_ws
-ARG OVERLAY_WS=/home/dev_ws
 
 ## Source Image - Official ROS Image
 FROM ros:${ROS_DISTRO} as base
@@ -12,6 +10,8 @@ SHELL ["/bin/bash", "-c"]
 ARG USERNAME=kasia
 ARG USER_UID=1000
 ARG USER_GID=$USER_UID
+ARG UNDERLAY_WS=/home/$USERNAME/deepracer_ws
+ARG OVERLAY_WS=/home/$USERNAME/dev_ws
 
 # Create the user
 RUN groupadd --gid $USER_GID $USERNAME
@@ -55,6 +55,10 @@ RUN apt-get install -y \
     ros-${ROS_DISTRO}-rviz2 \
     ros-${ROS_DISTRO}-tf-transformations 
 
+RUN apt-get install -y \
+    python3-virtualenv \
+    ros-cmake-modules
+
 # Install DeepRacer dependencies
 RUN apt-get -y update
 RUN apt install -y python3-rosinstall python3-rosdep
@@ -62,6 +66,18 @@ RUN rosdep update --rosdistro=${ROS_DISTRO}
 
 RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> /home/$USERNAME/.bashrc
 ENV SHELL /bin/bash
+
+# Set up virtual environment in dev_ws to allow python packages 
+# ENV VIRTUAL_ENV=${OVERLAY_WS}/venv
+# RUN virtualenv --system-site-packages -p python3 $VIRTUAL_ENV
+# ENV PATH="$VIRTUAL_ENV/bin:$PATH"
+
+# Make sure colcon doesn't build the venv
+# RUN touch ${OVERLAY_WS}/venv/COLCON_IGNORE
+
+# TODO: Install dependencies:
+# COPY requirements.txt .
+# RUN pip install -r requirements.txt
 
 # Set the default user
 USER $USERNAME 

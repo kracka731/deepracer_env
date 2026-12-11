@@ -25,7 +25,7 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'my_node = bcbf.my_node:main'
+            'bcbf_node = bcbf.bcbf:main'
         ],
     },
 )
