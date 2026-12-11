@@ -28,10 +28,10 @@ def generate_launch_description():
     deepracer_bringup_dir = get_package_share_directory('deepracer_bringup')
     nav2_bringup_dir = get_package_share_directory('nav2_bringup')
     slam_toolbox_dir = get_package_share_directory('slam_toolbox')
-    bcbf_dir = get_package_share_directory('bcbf')
+    sample_node_dir = get_package_share_directory('sample_node')
     bookstore_path = get_package_share_directory('aws_robomaker_bookstore_world')
     bookstore_world = os.path.join(bookstore_path, 'worlds', 'bookstore.world')
-    nav_params = os.path.join(bcbf_dir, 'config', 'params_nav_sim_demo.yaml')
+    nav_params = os.path.join(sample_node_dir, 'config', 'params_nav_sim_demo.yaml')
 
     world_cfg = LaunchConfiguration('world')
     params_cfg = LaunchConfiguration('params')
@@ -45,7 +45,7 @@ def generate_launch_description():
         'nav2_default_view.rviz'
     )
     behavior_tree_xml = os.path.join(
-        bcbf_dir,
+        sample_node_dir,
         'config',
         'nav_behavior_tree.xml'
     )
@@ -58,8 +58,10 @@ def generate_launch_description():
         ),
         # start navigation planner and controller
         IncludeLaunchDescription(
-            PythonLaunchDescriptionSource([bcbf_dir, '/launch/navigation_sim.launch.py']),
-            launch_arguments = {'default_bt_xml_filename': behavior_tree_xml,'params': params_cfg}.items()
+            PythonLaunchDescriptionSource([sample_node_dir, '/launch/navigation_sim.launch.py']),
+            launch_arguments = {'default_bt_xml_filename': behavior_tree_xml,
+                                'cmd_vel_remap_topic': '/cmd_vel_opt',
+                                'params': params_cfg}.items()
         ),
         # start SLAM in online asynchronous mode
         IncludeLaunchDescription(
@@ -73,6 +75,12 @@ def generate_launch_description():
             name='rviz2',
             parameters=[{'use_sim_time': True}],
             arguments=['-d', rviz_config]
+        ),
+        # Start sample_node 
+        Node(
+            package='sample_node',
+            executable='sample_node',
+            name='sample_node',
         ),
     ])
 

@@ -82,7 +82,7 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'cmd_vel_remap_topic',
             default_value='/cmd_vel',
-            description='Optionally remap /cmd_vel to another topic so that bcbf node can modify it before republishing'
+            description='Optionally remap /cmd_vel to another topic so that sample node can modify it before republishing'
         ),
 
         launch_ros.actions.Node(

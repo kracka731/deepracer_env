@@ -2,7 +2,7 @@ from setuptools import setup
 import os  
 from glob import glob
 
-package_name = 'bcbf'
+package_name = 'sample_node'
 
 setup(
     name=package_name,
@@ -25,7 +25,7 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'bcbf_node = bcbf.bcbf:main'
+            'sample_node = sample_node.sample_node:main'
         ],
     },
 )
