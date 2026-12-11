@@ -18,9 +18,9 @@ Using Docker:
 Within the Docker container: 
 - ```$ . build_deepracer.sh```
 - ```$ . build_dev.sh```
-- ```$ ros2 launch bcbf nav_sim_demo.launch.py ```
-
-Within Rviz, set a 2D Pose Estimate at the current location of the robot. After that has processed, set a 2D Nav Goal in the free space. 
+- ```$ ros2 launch bcbf amcl_sim_demo.launch.py ```
+- Wait for Gazebo, Rviz, and all other nodes to finish launching.
+- Within Rviz, set a 2D Pose Estimate at the current location of the robot. After that has processed, set a 2D Nav Goal in the free space. 
 
 Alternatively, run ```$ ros2 launch bcbf slam_sim_demo.launch.py ``` for navigation using the Slam Toolbox.
 
@@ -28,3 +28,4 @@ Alternatively, run ```$ ros2 launch bcbf slam_sim_demo.launch.py ``` for navigat
 - This repository is structured such that ROS2 packages in active development (that need to be rebuilt often) are in the src/ folder.
 - build_dev.sh builds packages that are in the src/ folder, but does not add the command to source that workspace to .bashrc
 - Want to use some specific Python libraries? There is some code to implement virtual environments in docker/Dockerfile and docker/build_dev.sh. However, it has only had minimal testing.
+- `bcbf_sim_demo.launch.py` and the corresponding `bcbf` package are for a sample package/node that intercepts the /cmd_vel topic and republishes a different command on the same topic. They can be removed without impeding the functionality of the rest of the repository 
